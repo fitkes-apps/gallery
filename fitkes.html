@@ -1,9 +1,9 @@
- <!DOCTYPE html>
+  <!DOCTYPE html>
 <html lang="id">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Galeri Album Majalah - 4 Kolom Ungu</title>
+    <title>Kegiatan 17 Agustusan Fiteks Unjani</title>
     
     <!-- Favicon -->
     <link rel="icon" type="image/png" href="https://akdfitkes.unjani.ac.id/assets/images/logo.png">
@@ -21,7 +21,7 @@
 
         body {
             font-family: 'Inter', sans-serif;
-            background-color: #3b1456; /* Latar belakang layar ungu pekat */
+            background-color: #3b1456;
             color: #f3e8ff;
             padding: 40px 20px;
             display: flex;
@@ -46,7 +46,6 @@
             font-weight: 600;
             color: #ffffff;
             margin-bottom: 8px;
-            letter-spacing: 0.5px;
         }
 
         header p {
@@ -54,7 +53,6 @@
             font-size: 0.95rem;
         }
 
-        /* Layout Grid Majalah 4 Kolom */
         .magazine-grid {
             display: grid;
             grid-template-columns: repeat(4, 1fr);
@@ -64,19 +62,13 @@
             padding: 20px 0;
         }
 
-        /* Responsif untuk Tablet dan HP */
         @media (max-width: 950px) {
-            .magazine-grid {
-                grid-template-columns: repeat(2, 1fr);
-            }
+            .magazine-grid { grid-template-columns: repeat(2, 1fr); }
         }
         @media (max-width: 550px) {
-            .magazine-grid {
-                grid-template-columns: repeat(1, 1fr);
-            }
+            .magazine-grid { grid-template-columns: repeat(1, 1fr); }
         }
 
-        /* Kartu Lembar Album Majalah */
         .magazine-card {
             background: #ffffff;
             border-radius: 8px;
@@ -94,7 +86,6 @@
             box-shadow: 0 15px 35px rgba(216, 180, 254, 0.3);
         }
 
-        /* Bingkai Foto Tunggal Elegan ala Majalah */
         .magazine-image-wrapper {
             width: 100%;
             height: 260px;
@@ -114,32 +105,40 @@
             transform: scale(1.08);
         }
 
-        /* Keterangan Teks di Bawah Kartu */
         .magazine-info {
             padding: 14px 16px;
             background: #ffffff;
             text-align: left;
             display: flex;
-            flex-direction: column;
-            justify-content: center;
+            justify-content: space-between;
+            align-items: center;
         }
 
-        .magazine-info span {
+        .magazine-info-text span {
             font-size: 0.65rem;
             text-transform: uppercase;
             letter-spacing: 1.5px;
             color: #7c3aed;
-            margin-bottom: 3px;
             font-weight: 600;
         }
 
-        .magazine-info h3 {
+        .magazine-info-text h3 {
             font-family: 'Playfair Display', serif;
             font-size: 0.95rem;
             color: #1f1f1f;
             white-space: nowrap;
             overflow: hidden;
             text-overflow: ellipsis;
+            max-width: 180px;
+        }
+
+        .comment-badge {
+            background-color: #f3e8ff;
+            color: #7c3aed;
+            padding: 4px 8px;
+            border-radius: 12px;
+            font-size: 0.75rem;
+            font-weight: 600;
         }
 
         .loading, .error-message {
@@ -154,7 +153,7 @@
             color: #fca5a5;
         }
 
-        /* Modal / Popup */
+        /* Modal / Popup Detail & Komentar */
         .modal {
             display: none;
             position: fixed;
@@ -168,53 +167,132 @@
             justify-content: center;
             align-items: center;
             padding: 20px;
+            overflow-y: auto;
         }
 
-        .modal-content {
+        .modal-container {
+            display: flex;
+            background: #260d3d;
+            border: 2px solid rgba(216, 180, 254, 0.3);
+            border-radius: 12px;
+            max-width: 900px;
+            width: 100%;
+            max-height: 85vh;
+            overflow: hidden;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.8);
             position: relative;
-            max-width: 90%;
-            max-height: 90vh;
-            text-align: center;
         }
 
-        .modal-content img {
+        @media (max-width: 768px) {
+            .modal-container { flex-direction: column; max-height: 95vh; }
+        }
+
+        .modal-left {
+            flex: 1.2;
+            background: #000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .modal-left img {
             max-width: 100%;
-            max-height: 80vh;
-            border-radius: 8px;
+            max-height: 75vh;
             object-fit: contain;
-            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.7);
-            border: 2px solid rgba(216, 180, 254, 0.4);
+            border-radius: 6px;
         }
 
-        .modal-caption {
-            font-family: 'Playfair Display', serif;
-            color: #f3e8ff;
-            margin-top: 15px;
-            font-size: 1.2rem;
+        .modal-right {
+            flex: 1;
+            padding: 25px;
+            display: flex;
+            flex-direction: column;
+            text-align: left;
+            background: #31114d;
+            overflow-y: auto;
         }
+
+        .modal-right h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.3rem;
+            color: #fff;
+            margin-bottom: 15px;
+        }
+
+        .comments-list {
+            flex: 1;
+            max-height: 220px;
+            overflow-y: auto;
+            margin-bottom: 15px;
+            padding-right: 5px;
+        }
+
+        .comment-item {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 10px;
+            border-radius: 6px;
+            margin-bottom: 8px;
+            font-size: 0.85rem;
+        }
+
+        .comment-author {
+            font-weight: 600;
+            color: #d8b4fe;
+            margin-bottom: 2px;
+        }
+
+        .comment-text {
+            color: #f3e8ff;
+        }
+
+        .comment-form textarea {
+            width: 100%;
+            padding: 10px;
+            margin-bottom: 8px;
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(216, 180, 254, 0.3);
+            border-radius: 6px;
+            color: #fff;
+            font-family: 'Inter', sans-serif;
+            font-size: 0.85rem;
+            resize: none; 
+            height: 60px;
+        }
+
+        .comment-form button {
+            background-color: #7c3aed;
+            color: #fff;
+            border: none;
+            padding: 10px 15px;
+            border-radius: 6px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.2s;
+            width: 100%;
+        }
+
+        .comment-form button:hover { background-color: #6d28d9; }
 
         .close-btn {
             position: absolute;
-            top: -45px;
-            right: 0;
+            top: 15px;
+            right: 20px;
             color: #f3e8ff;
-            font-size: 2.2rem;
+            font-size: 2rem;
             font-weight: bold;
             cursor: pointer;
             background: none;
             border: none;
-            transition: color 0.2s;
+            z-index: 10;
         }
-
-        .close-btn:hover {
-            color: #d8b4fe;
-        }
+        .close-btn:hover { color: #d8b4fe; }
     </style>
 </head>
 <body>
 
     <div class="container">
-       <header>
+         <header>
             <h1>Magazine Photo Album</h1>
 			<h3>Dokumentasi Kegiatan 17 Agustusan </h3>
             <p>Fakultas FITkes Unjani</p>
@@ -225,22 +303,44 @@
         </div>
     </div>
 
-    <!-- Modal Popup -->
+    <!-- Modal Popup & Komentar -->
     <div class="modal" id="imageModal">
-        <div class="modal-content">
+        <div class="modal-container">
             <button class="close-btn" id="closeModal">&times;</button>
-            <img id="modalImg" src="" alt="Popup">
-            <div class="modal-caption" id="modalCaption"></div>
+            <div class="modal-left">
+                <img id="modalImg" src="" alt="Popup">
+            </div>
+            <div class="modal-right">
+                <h3 id="modalTitle">Judul Foto</h3>
+                <div class="comments-list" id="commentsList">
+                    <div style="font-size: 0.85rem; color: #d8b4fe;">Memuat komentar...</div>
+                </div>
+                <div class="comment-form">
+                    <textarea id="commentInput" placeholder="Tulis komentar..." required></textarea>
+                    <button id="sendCommentBtn" onclick="submitComment()">Kirim Komentar</button>
+                </div>
+            </div>
         </div>
     </div>
 
     <script>
-        // Menggunakan URL Web App Google Apps Script Anda
-        const WEB_APP_URL = "https://script.google.com/macros/s/AKfycbz2eG4NcoYPnmb3fGT1_S7Dwb11xr2XtdL2Pgxhha1pIkFSwyXKU7G6L36CEOpUkEW_/exec";
+        const WEB_APP_URL = "https://script.google.com/macros/s/AKfycbzatCQUQhaiIw9qbyoG1zoQiJgY90Ml2y_qyIVZorXQ_wMwFwWRgMaRBn032lN3C93Mdg/exec";
+
+        let allPhotos = [];
+        let allComments = [];
+        let currentImageName = "";
+
+        // Identitas otomatis menggunakan prompt sekali simpan
+        let userEmail = localStorage.getItem('gallery_user_email') || "";
+        if (!userEmail) {
+            userEmail = prompt("Masukkan Email atau Nama Anda untuk identitas komentar:") || "Pengunjung";
+            localStorage.setItem('gallery_user_email', userEmail);
+        }
 
         const modal = document.getElementById('imageModal');
         const modalImg = document.getElementById('modalImg');
-        const modalCaption = document.getElementById('modalCaption');
+        const modalTitle = document.getElementById('modalTitle');
+        const commentsList = document.getElementById('commentsList');
         const closeModal = document.getElementById('closeModal');
 
         function closePopup() {
@@ -254,52 +354,128 @@
         async function loadGallery() {
             const container = document.getElementById('galleryContainer');
             try {
-                const response = await fetch(WEB_APP_URL);
-                if (!response.ok) throw new Error('Gagal terhubung ke server');
+                // Fetch foto dan komentar secara berurutan agar lebih stabil dan tidak menumpuk
+                const resPhotos = await fetch(WEB_APP_URL);
+                allPhotos = await resPhotos.json();
 
-                const data = await response.json();
+                const resComments = await fetch(WEB_APP_URL + "?action=getComments");
+                allComments = await resComments.json();
                 
-                if (!data || data.length === 0) {
+                if (!allPhotos || allPhotos.length === 0) {
                     container.innerHTML = '<div class="loading">Tidak ada foto di dalam folder.</div>';
                     return;
                 }
 
-                // Mengurutkan data berdasarkan nama file dari terkecil ke terbesar
-                data.sort((a, b) => {
-                    return a.name.localeCompare(b.name, undefined, { numeric: true, sensitivity: 'base' });
-                });
+                allPhotos.sort((a, b) => a.name.localeCompare(b.name, undefined, { numeric: true, sensitivity: 'base' }));
 
-                container.innerHTML = '';
-                
-                // Menampilkan setiap foto secara terurut dan unik
-                data.forEach((item, index) => {
-                    const card = document.createElement('div');
-                    card.className = 'magazine-card';
+                renderGallery();
 
-                    card.innerHTML = `
-                        <div class="magazine-image-wrapper">
-                            <img src="${item.url}" alt="${item.name}" loading="lazy">
-                        </div>
-                        <div class="magazine-info">
+            } catch (error) {
+                container.innerHTML = '<div class="error-message"><i class="fa-solid fa-triangle-exclamation"></i> Gagal memuat galeri dari Google Drive. Pastikan file dijalankan via server lokal atau web server.</div>';
+                console.error(error);
+            }
+        }
+
+        function renderGallery() {
+            const container = document.getElementById('galleryContainer');
+            container.innerHTML = '';
+
+            allPhotos.forEach((item, index) => {
+                const photoComments = allComments.filter(c => c.imageName === item.name);
+                const commentCount = photoComments.length;
+
+                const card = document.createElement('div');
+                card.className = 'magazine-card';
+
+                card.innerHTML = `
+                    <div class="magazine-image-wrapper">
+                        <img src="${item.url}" alt="${item.name}" loading="lazy">
+                    </div>
+                    <div class="magazine-info">
+                        <div class="magazine-info-text">
                             <span>Halaman 0${index + 1}</span>
                             <h3>${item.name}</h3>
                         </div>
-                    `;
+                        <div class="comment-badge"><i class="fa-regular fa-comment"></i> ${commentCount}</div>
+                    </div>
+                `;
 
-                    // Event klik untuk memperbesar foto
-                    card.addEventListener('click', () => {
-                        modal.style.display = 'flex';
-                        modalImg.src = item.url;
-                        modalCaption.textContent = item.name;
-                    });
-
-                    container.appendChild(card);
+                card.addEventListener('click', () => {
+                    currentImageName = item.name;
+                    modal.style.display = 'flex';
+                    modalImg.src = item.url;
+                    modalTitle.textContent = item.name;
+                    renderCommentsForCurrentPhoto();
                 });
 
-            } catch (error) {
-                container.innerHTML = '<div class="error-message"><i class="fa-solid fa-triangle-exclamation"></i> Gagal memuat foto dari Google Drive. Pastikan akses folder sudah publik.</div>';
-                console.error(error);
+                container.appendChild(card);
+            });
+        }
+
+        function renderCommentsForCurrentPhoto() {
+            const photoComments = allComments.filter(c => c.imageName === currentImageName);
+            commentsList.innerHTML = '';
+
+            if (photoComments.length === 0) {
+                commentsList.innerHTML = '<div style="font-size: 0.85rem; color: #d8b4fe;">Belum ada komentar untuk foto ini. Jadilah yang pertama!</div>';
+                return;
             }
+
+            photoComments.forEach(c => {
+                const div = document.createElement('div');
+                div.className = 'comment-item';
+                div.innerHTML = `
+                    <div class="comment-author">${escapeHtml(c.author)}</div>
+                    <div class="comment-text">${escapeHtml(c.comment)}</div>
+                `;
+                commentsList.appendChild(div);
+            });
+            commentsList.scrollTop = commentsList.scrollHeight;
+        }
+
+        async function submitComment() {
+            const comment = document.getElementById('commentInput').value.trim();
+            const btn = document.getElementById('sendCommentBtn');
+
+            if (!comment) {
+                alert('Komentar tidak boleh kosong!');
+                return;
+            }
+
+            btn.disabled = true;
+            btn.textContent = 'Mengirim...';
+
+            try {
+                await fetch(WEB_APP_URL, {
+                    method: 'POST',
+                    body: JSON.stringify({
+                        imageName: currentImageName,
+                        author: userEmail,
+                        comment: comment
+                    })
+                });
+
+                allComments.push({
+                    imageName: currentImageName,
+                    author: userEmail,
+                    comment: comment,
+                    timestamp: new Date()
+                });
+
+                document.getElementById('commentInput').value = '';
+                renderCommentsForCurrentPhoto();
+                renderGallery(); 
+            } catch (error) {
+                alert('Gagal mengirim komentar.');
+                console.error(error);
+            } finally {
+                btn.disabled = false;
+                btn.textContent = 'Kirim Komentar';
+            }
+        }
+
+        function escapeHtml(text) {
+            return text.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
         }
 
         loadGallery();
