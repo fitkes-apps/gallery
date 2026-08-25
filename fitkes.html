@@ -333,8 +333,7 @@
         // Identitas otomatis menggunakan prompt sekali simpan
         let userEmail = localStorage.getItem('gallery_user_email') || "";
         if (!userEmail) {
-            userEmail = prompt("Masukkan Nama Anda untuk identitas komentar:") || "Pengunjung";
-            localStorage.setItem('gallery_user_email', userEmail);
+          
         }
 
         const modal = document.getElementById('imageModal');
